@@ -131,7 +131,7 @@ class SystemOneMiddleware:
                 rq = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions",
                                             data=json.dumps(payload).encode(),
                                             headers={"Content-Type": "application/json"})
-                return json.loads(urllib.request.urlopen(rq, timeout=10).read())
+                return json.loads(urllib.request.urlopen(rq, timeout=float(os.environ.get("DJEV_VLLM_TIMEOUT_S", "10"))).read())
             
             try:
                 out = await asyncio.to_thread(do_req)
